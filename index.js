@@ -7,11 +7,15 @@ const model = new ChatGoogle({
 });
 
 const res = await model.invoke([
-  [
-    "human",
-    "What would be a good company name for a company that makes colorful socks?",
-  ],
-]);
+    {
+      role: "system",
+      content: "You are a helpful assistant that translates English to French.",
+    },
+    {
+      role: "user",
+      content: "What is the capital of France?",
+    }
+  ],);
 
 
-console.log({ res });
+console.log({ res }); 
