@@ -1,3 +1,4 @@
+import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { ChatGoogle } from "@langchain/google";
 import "dotenv/config";
 
@@ -21,19 +22,33 @@ const res = await model.invoke([
   },
 ]);
 
-const stream = await model.stream([
-  // {
-  //   role: "system",
-  //   content: "You are a helpful assistant that translates English to French.",
-  // },
-  {
-    role: "user",
-    content: "write a poem",
-  },
-]);
+// const stream = await model.stream([
+//   // {
+//   //   role: "system",
+//   //   content: "You are a helpful assistant that translates English to French.",
+//   // },
+//   {
+//     role: "user",
+//     content: "write a poem",
+//   },
+// ]);
 
-for await (const chunkMessage of stream) {
-  console.log(chunkMessage.content);
-}
+// for await (const chunkMessage of stream) {
+//   console.log(chunkMessage.content);
+// }
 
 // console.log({ res: res?.content });
+
+const promptTemplate = ChatPromptTemplate.fromMessages([
+  ["system", "Translate the following text into {language}."],
+  ["user", "{text}"],
+]);
+
+// const promptValue = await promptTemplate.invoke({
+//   language: "russian",
+//   text: "hello",
+// });
+
+
+// console.log({ promptValue });
+
