@@ -52,3 +52,13 @@ const promptTemplate = ChatPromptTemplate.fromMessages([
 
 // console.log({ promptValue });
 
+
+const chain = promptTemplate.pipe(model);
+
+const response = await chain.invoke({
+  language: "russian",
+  text: "i love mangos",
+});
+
+
+console.log({ response: response?.content });
